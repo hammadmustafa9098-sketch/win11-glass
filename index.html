@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Win11 Glass — Interactive Windows 11 Tricks &amp; Cool Facts</title>
+  <meta name="description" content="Explore hidden Windows 11 tricks, productivity shortcuts, and surprising engineering facts inside an interactive liquid glass experience." />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — LIQUID GLASS / FLUENT MICA
+       ============================================================ */
+    :root {
+      --font-sans: 'Segoe UI Variable Display', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Cascadia Code', 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+      --blur-amount: 26px;
+      --blur-saturate: 185%;
+      --glass-opacity: 0.10;
+      --glass-opacity-strong: 0.16;
+      --glass-opacity-hover: 0.15;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 34px;
+      --radius-pill: 999px;
+
+      --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Dark Bloom Theme (Default) — Cobalt / Azure / Ice Cyan (No purple clichés) */
+    [data-theme="dark"] {
+      --bg-base: #06101e;
+      --bg-gradient-1: radial-gradient(circle at 18% 22%, rgba(14, 116, 214, 0.55) 0%, rgba(14, 116, 214, 0) 48%);
+      --bg-gradient-2: radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.38) 0%, rgba(56, 189, 248, 0) 44%);
+      --bg-gradient-3: radial-gradient(circle at 52% 85%, rgba(2, 132, 199, 0.42) 0%, rgba(2, 132, 199, 0) 52%);
+      --bg-gradient-4: radial-gradient(circle at 12% 84%, rgba(20, 184, 166, 0.24) 0%, rgba(20, 184, 166, 0) 42%);
+
+      --text-primary: rgba(244, 249, 255, 0.96);
+      --text-secondary: rgba(202, 222, 244, 0.78);
+      --text-muted: rgba(160, 188, 220, 0.62);
+
+      --accent: #4cc2ff;
+      --accent-strong: #1a9eff;
+      --accent-ink: #041322;
+      --accent-soft: rgba(76, 194, 255, 0.16);
+      --success: #5ce6a0;
+      --warning: #ffd166;
+
+      --glass-bg: rgba(210, 232, 255, var(--glass-opacity));
+      --glass-bg-elevated: rgba(16, 32, 54, 0.68);
+      --glass-bg-hover: rgba(215, 235, 255, var(--glass-opacity-hover));
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-strong: rgba(255, 255, 255, 0.32);
+      --glass-highlight-top: rgba(255, 255, 255, 0.36);
+      --glass-highlight-bottom: rgba(255, 255, 255, 0.06);
+      --glass-shadow: 0 22px 60px rgba(0, 6, 18, 0.45), 0 4px 16px rgba(0, 6, 18, 0.30);
+      --glass-shadow-hover: 0 28px 72px rgba(0, 10, 26, 0.58), 0 8px 24px rgba(14, 116, 214, 0.22);
+      --keycap-bg: rgba(255, 255, 255, 0.09);
+      --keycap-active: rgba(76, 194, 255, 0.92);
+      --divider: rgba(255, 255, 255, 0.10);
+      --spotlight: rgba(255, 255, 255, 0.16);
+      --dock-bg: rgba(12, 26, 46, 0.55);
+      --bloom-petal-1: rgba(56, 189, 248, 0.48);
+      --bloom-petal-2: rgba(14, 116, 214, 0.62);
+      --bloom-petal-3: rgba(125, 211, 252, 0.34);
+    }
+
+    /* Light Bloom Theme — Pearl / Sky Azure / Frost */
+    [data-theme="light"] {
+      --bg-base: #e9f2fc;
+      --bg-gradient-1: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.42) 0%, rgba(56, 189, 248, 0) 46%);
+      --bg-gradient-2: radial-gradient(circle at 84% 16%, rgba(14, 165, 233, 0.34) 0%, rgba(14, 165, 233, 0) 44%);
+      --bg-gradient-3: radial-gradient(circle at 54% 88%, rgba(37, 99, 235, 0.24) 0%, rgba(37, 99, 235, 0) 52%);
+      --bg-gradient-4: radial-gradient(circle at 14% 82%, rgba(45, 212, 191, 0.24) 0%, rgba(45, 212, 191, 0) 42%);
+
+      --text-primary: rgba(10, 26, 48, 0.94);
+      --text-secondary: rgba(28, 52, 82, 0.78);
+      --text-muted: rgba(56, 84, 118, 0.62);
+
+      --accent: #0067c0;
+      --accent-strong: #00549e;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(0, 103, 192, 0.12);
+      --success: #0b8a55;
+      --warning: #b86e00;
+
+      --glass-bg: rgba(255, 255, 255, calc(var(--glass-opacity) + 0.38));
+      --glass-bg-elevated: rgba(250, 253, 255, 0.84);
+      --glass-bg-hover: rgba(255, 255, 255, calc(var(--glass-opacity-hover) + 0.50));
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-strong: rgba(255, 255, 255, 0.95);
+      --glass-highlight-top: rgba(255, 255, 255, 0.98);
+      --glass-highlight-bottom: rgba(16, 48, 88, 0.06);
+      --glass-shadow: 0 20px 54px rgba(15, 52, 102, 0.14), 0 4px 14px rgba(15, 52, 102, 0.08);
+      --glass-shadow-hover: 0 28px 64px rgba(15, 52, 102, 0.20), 0 8px 20px rgba(0, 103, 192, 0.14);
+      --keycap-bg: rgba(255, 255, 255, 0.72);
+      --keycap-active: rgba(0, 103, 192, 0.94);
+      --divider: rgba(12, 42, 82, 0.10);
+      --spotlight: rgba(255, 255, 255, 0.65);
+      --dock-bg: rgba(255, 255, 255, 0.66);
+      --bloom-petal-1: rgba(56, 189, 248, 0.45);
+      --bloom-petal-2: rgba(37, 99, 235, 0.34);
+      --bloom-petal-3: rgba(186, 230, 253, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s var(--ease-fluid), color 0.35s var(--ease-fluid);
+    }
+
+    /* Animated Ambient Liquid Bloom Wallpaper */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        var(--bg-gradient-1),
+        var(--bg-gradient-2),
+        var(--bg-gradient-3),
+        var(--bg-gradient-4),
+        var(--bg-base);
+    }
+
+    .bloom-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      opacity: 0.85;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+
+    .bloom-orb.one {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -16%;
+      left: -8%;
+      background: radial-gradient(circle, var(--bloom-petal-1) 0%, transparent 70%);
+      animation-duration: 24s;
+    }
+
+    .bloom-orb.two {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: 12%;
+      right: -12%;
+      background: radial-gradient(circle, var(--bloom-petal-2) 0%, transparent 70%);
+      animation-duration: 28s;
+      animation-delay: -6s;
+    }
+
+    .bloom-orb.three {
+      width: 42vw;
+      height: 42vw;
+      max-width: 540px;
+      max-height: 540px;
+      bottom: -14%;
+      left: 28%;
+      background: radial-gradient(circle, var(--bloom-petal-3) 0%, transparent 70%);
+      animation-duration: 20s;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+      100% { transform: translate3d(-3vw, -2vh, 0) scale(0.96); }
+    }
+
+    /* Core Liquid Glass Surface */
+    .glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur-amount)) saturate(var(--blur-saturate));
+      -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(var(--blur-saturate));
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1px 0 var(--glass-highlight-top),
+        inset 0 -1px 0 var(--glass-highlight-bottom);
+      transition:
+        background 0.28s var(--ease-fluid),
+        border-color 0.28s var(--ease-fluid),
+        box-shadow 0.32s var(--ease-fluid),
+        transform 0.28s var(--ease-fluid);
+    }
+
+    .glass-interactive {
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .glass-interactive::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 0%),
+        var(--spotlight) 0%,
+        transparent 68%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    .glass-interactive:hover::before {
+      opacity: 1;
+    }
+
+    .glass-interactive > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Container */
+    .container {
+      width: min(1180px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    /* Header / Floating Glass Pill Navbar */
+    .nav-shell {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      padding-top: 14px;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px 10px 18px;
+      border-radius: var(--radius-pill);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 650;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .win-mark {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5px;
+      flex-shrink: 0;
+    }
+
+    .win-mark span {
+      border-radius: 3px;
+      background: linear-gradient(145deg, #7dd3fc 0%, var(--accent) 55%, var(--accent-strong) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    [data-theme="light"] .nav-links a:hover,
+    [data-theme="light"] .nav-links a.active {
+      background: rgba(0, 103, 192, 0.10);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    [data-theme="light"] .icon-btn {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid var(--divider);
+    }
+
+    /* Glass Controls Popover */
+    .glass-popover {
+      position: fixed;
+      top: 76px;
+      right: max(16px, calc((100vw - 1180px) / 2));
+      width: 268px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-fluid), transform 0.24s var(--ease-fluid);
+      background: var(--glass-bg-elevated);
+    }
+
+    .glass-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .popover-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .popover-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .popover-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    input[type="range"].glass-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 58px 0 42px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.8vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.35vw, 1.16rem);
+      color: var(--text-secondary);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 10px 28px rgba(76, 194, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    [data-theme="light"] .btn-primary {
+      box-shadow: 0 10px 24px rgba(0, 103, 192, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(76, 194, 255, 0.38);
+    }
+
+    .btn-secondary {
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      border-color: var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .metric span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Mini Desktop Preview in Hero */
+    .desktop-stage {
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      background:
+        radial-gradient(circle at 75% 28%, rgba(76, 194, 255, 0.30), transparent 55%),
+        radial-gradient(circle at 22% 76%, rgba(14, 116, 214, 0.35), transparent 55%),
+        var(--glass-bg);
+    }
+
+    .desktop-stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      padding: 0 4px;
+    }
+
+    .mini-window-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .mini-win {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 0 var(--glass-highlight-top);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.28s var(--ease-spring), background 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="light"] .mini-win {
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .mini-win:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--glass-border-strong);
+    }
+
+    .mini-win.span-2 {
+      grid-column: span 2;
+    }
+
+    .mini-win-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .mini-win-title {
+      font-size: 0.96rem;
+      font-weight: 650;
+      margin-bottom: 4px;
+      letter-spacing: -0.015em;
+    }
+
+    .mini-win-body {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-taskbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      background: var(--dock-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      align-self: center;
+    }
+
+    .taskbar-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .taskbar-icon:hover,
+    .taskbar-icon.active {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--glass-border);
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 46px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 56ch;
+      margin-top: 6px;
+    }
+
+    /* Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .pill-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .pill-tabs::-webkit-scrollbar { display: none; }
+
+    .pill-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .pill-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(76, 194, 255, 0.24);
+    }
+
+    .search-inline {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 240px;
+      flex: 0 1 280px;
+    }
+
+    .search-inline svg {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-inline input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .search-inline input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-inline input:focus {
+      border-color: var(--accent);
+      background: var(--glass-bg-hover);
+    }
+
+    /* Tricks Grid */
+    .tricks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .trick-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      min-height: 208px;
+    }
+
+    .trick-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      box-shadow:
+        var(--glass-shadow-hover),
+        inset 0 1px 0 var(--glass-highlight-top);
+    }
+
+    .trick-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .category-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .save-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s var(--ease-spring), background 0.2s ease;
+    }
+
+    .save-btn:hover {
+      color: var(--warning);
+      background: rgba(255, 255, 255, 0.08);
+      transform: scale(1.1);
+    }
+
+    .save-btn.saved {
+      color: var(--warning);
+    }
+
+    .trick-title {
+      font-size: 1.08rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .trick-summary {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .trick-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .shortcut-chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--keycap-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .open-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Snap Layouts Simulator */
+    .snap-panel {
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .snap-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .template-btn {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: center;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    [data-theme="light"] .template-btn {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .template-btn:hover,
+    .template-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    .template-preview {
+      width: 100%;
+      height: 36px;
+      display: grid;
+      gap: 3px;
+    }
+
+    .template-preview span {
+      border-radius: 4px;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    .template-btn.active .template-preview span {
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    .app-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .app-chip {
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--keycap-bg);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .app-chip.selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .snap-canvas {
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      border: 1px solid var(--glass-border);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(76, 194, 255, 0.22), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(2, 132, 199, 0.24), transparent 52%),
+        rgba(4, 14, 28, 0.35);
+      min-height: 290px;
+      display: grid;
+      gap: 10px;
+      transition: all 0.35s var(--ease-fluid);
+    }
+
+    [data-theme="light"] .snap-canvas {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.22), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(37, 99, 235, 0.14), transparent 52%),
+        rgba(225, 238, 252, 0.55);
+    }
+
+    .snap-zone {
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--glass-border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-spring);
+      min-height: 112px;
+    }
+
+    .snap-zone:hover {
+      border-color: var(--accent);
+      background: rgba(76, 194, 255, 0.10);
+    }
+
+    .snap-zone.filled {
+      border-style: solid;
+      border-color: var(--glass-border-strong);
+      background: var(--glass-bg-hover);
+      box-shadow: inset 0 1px 0 var(--glass-highlight-top), 0 10px 26px rgba(0, 10, 28, 0.20);
+    }
+
+    .zone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .zone-app-name {
+      font-size: 1rem;
+      font-weight: 650;
+      margin-top: 6px;
+    }
+
+    .zone-app-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Shortcut Lab (Keyboard) */
+    .lab-panel {
+      border-radius: var(--radius-xl);
+      padding: 24px;
+    }
+
+    .shortcut-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .preset-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--keycap-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(76, 194, 255, 0.28);
+    }
+
+    .lab-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 20px;
+    }
+
+    [data-theme="light"] .lab-readout {
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .lab-readout h3 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin-bottom: 3px;
+    }
+
+    .lab-readout p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .keyboard-wrap {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .keyboard {
+      min-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(0, 10, 24, 0.22);
+      border: 1px solid var(--glass-border);
+    }
+
+    [data-theme="light"] .keyboard {
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .kb-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .key {
+      flex: 1;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--keycap-bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 var(--glass-highlight-top), 0 3px 0 rgba(0, 0, 0, 0.14);
+      transition: all 0.22s var(--ease-spring);
+      user-select: none;
+    }
+
+    .key.w-15 { flex: 1.5; }
+    .key.w-18 { flex: 1.8; }
+    .key.w-22 { flex: 2.2; }
+    .key.w-space { flex: 5.5; }
+
+    .key.lit {
+      background: var(--keycap-active);
+      color: var(--accent-ink);
+      border-color: rgba(255, 255, 255, 0.65);
+      transform: translateY(2px);
+      box-shadow: 0 0 22px rgba(76, 194, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* Cool Facts Interactive Deck */
+    .facts-stage {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .fact-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fact-counter {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fact-title {
+      font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .fact-body {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 66ch;
+      line-height: 1.62;
+      margin-bottom: 20px;
+    }
+
+    .fact-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fact-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fact-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border-strong);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .fact-dot.active {
+      height: 28px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Fact Grid Strip below */
+    .facts-mini-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .fact-mini {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .fact-mini:hover,
+    .fact-mini.active {
+      background: var(--glass-bg-hover);
+      border-color: var(--accent);
+    }
+
+    .fact-mini-kicker {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .fact-mini-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* Modal / Detail Sheet & Command Palette */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 18, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-fluid);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(580px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      background: var(--glass-bg-elevated);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s var(--ease-fluid);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--divider);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 10, 24, 0.28);
+      border: 1px solid var(--glass-border);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+    }
+
+    [data-theme="light"] .copy-box {
+      background: rgba(0, 103, 192, 0.06);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* Command Palette */
+    .palette-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .palette-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .palette-item {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .palette-item:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg-elevated);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--glass-shadow);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s var(--ease-spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 26px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--divider);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 38px;
+      }
+      .snap-panel {
+        grid-template-columns: 1fr;
+      }
+      .facts-stage {
+        grid-template-columns: 1fr;
+      }
+      .fact-dots {
+        flex-direction: row;
+        justify-content: center;
+      }
+      .fact-dot.active {
+        width: 28px;
+        height: 10px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .kbd-hint {
+        display: none;
+      }
+      .mini-window-grid {
+        grid-template-columns: 1fr;
+      }
+      .mini-win.span-2 {
+        grid-column: span 1;
+      }
+      .tricks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bloom-orb { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+</head>
+<body>
+  <!-- Ambient Liquid Bloom Background -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="bloom-orb one"></div>
+    <div class="bloom-orb two"></div>
+    <div class="bloom-orb three"></div>
+  </div>
+
+  <!-- Sticky Floating Glass Navbar -->
+  <div class="nav-shell">
+    <div class="container">
+      <header class="navbar glass" role="banner">
+        <a href="#top" class="brand" id="nav-brand">
+          <span class="win-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          Win11 Glass
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#tricks">Tricks</a>
+          <a href="#snap-lab">Snap Layouts</a>
+          <a href="#shortcuts">Shortcut Lab</a>
+          <a href="#facts">Cool Facts</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="cmd-open-btn" type="button" aria-label="Search commands (Ctrl+K)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="kbd-hint">Ctrl+K</span>
+          </button>
+
+          <button class="icon-btn" id="glass-settings-btn" type="button" aria-label="Adjust liquid glass frost">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+          </button>
+
+          <button class="icon-btn" id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme">
+            <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <!-- Glass Optics Popover -->
+  <div class="glass-popover glass" id="glass-popover" role="dialog" aria-label="Liquid glass optics">
+    <div class="popover-row">
+      <div class="popover-label">
+        <span>Blur Frost</span>
+        <span id="blur-val">26px</span>
+      </div>
+      <input class="glass-slider" id="blur-slider" type="range" min="8" max="44" value="26" />
+    </div>
+    <div class="popover-row">
+      <div class="popover-label">
+        <span>Glass Opacity</span>
+        <span id="opacity-val">10%</span>
+      </div>
+      <input class="glass-slider" id="opacity-slider" type="range" min="4" max="26" value="10" />
+    </div>
+    <div class="popover-row">
+      <div class="popover-label">
+        <span>Saturation</span>
+        <span id="sat-val">185%</span>
+      </div>
+      <input class="glass-slider" id="sat-slider" type="range" min="110" max="240" value="185" />
+    </div>
+  </div>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <h1 class="hero-title">Windows 11, distilled into liquid glass.</h1>
+        <p class="hero-subtitle">
+          Discover hidden keyboard tricks, effortless multitasking workflows, and surprising engineering stories behind Microsoft’s most fluid desktop — all inside an interactive frosted-glass sandbox.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#tricks" class="btn-primary">
+            Explore Tricks
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#shortcuts" class="btn-secondary">Try Shortcut Lab</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong id="metric-tricks">16</strong>
+            <span>Handpicked Tricks</span>
+          </div>
+          <div class="metric">
+            <strong>8</strong>
+            <span>Cool OS Facts</span>
+          </div>
+          <div class="metric">
+            <strong id="metric-saved">0</strong>
+            <span>Saved Bookmarks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Glass Desktop -->
+      <div class="desktop-stage glass glass-interactive" aria-label="Interactive Windows 11 preview">
+        <div class="desktop-stage-top">
+          <span>Interactive Preview · Click any pane</span>
+          <span id="mini-clock">--:--</span>
+        </div>
+
+        <div class="mini-window-grid">
+          <div class="mini-win" data-open-trick="clipboard-history">
+            <div class="mini-win-head">
+              <span>Clipboard</span>
+              <span class="shortcut-chip">Win + V</span>
+            </div>
+            <div>
+              <div class="mini-win-title">Cloud History</div>
+              <div class="mini-win-body">Pin snippets, paste plain text, and sync across PCs.</div>
+            </div>
+          </div>
+
+          <div class="mini-win" data-open-trick="live-captions">
+            <div class="mini-win-head">
+              <span>Accessibility</span>
+              <span class="shortcut-chip">Win + Ctrl + L</span>
+            </div>
+            <div>
+              <div class="mini-win-title">Live Captions</div>
+              <div class="mini-win-body">Transcribe any audio on-device in real time.</div>
+            </div>
+          </div>
+
+          <div class="mini-win span-2" data-scroll-target="#snap-lab">
+            <div class="mini-win-head">
+              <span>Windowing Engine</span>
+              <span class="shortcut-chip">Win + Z</span>
+            </div>
+            <div>
+              <div class="mini-win-title">Snap Layouts &amp; Groups</div>
+              <div class="mini-win-body">Hover any maximize button to snap glass windows into balanced layouts — or test it live in our simulator below.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-taskbar" aria-label="Mini taskbar dock">
+          <button class="taskbar-icon active" type="button" title="Open Command Palette" id="dock-search-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+          <button class="taskbar-icon" type="button" title="Jump to Snap Simulator" data-scroll-target="#snap-lab">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          </button>
+          <button class="taskbar-icon" type="button" title="Random Cool Fact" id="dock-fact-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 5.3L20.5 8l-4.2 4.1 1 5.9-5.3-2.8-5.3 2.8 1-5.9L3.5 8l5.9-.7L12 2z"/></svg>
+          </button>
+          <button class="taskbar-icon" type="button" title="Toggle Theme" id="dock-theme-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tricks Explorer -->
+    <section id="tricks" class="section" aria-label="Windows 11 Tricks Explorer">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Tricks &amp; Hidden Gems</h2>
+          <p class="section-desc">Click any liquid glass card to inspect step-by-step instructions, copyable commands, and bookmark your favorites.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="pill-tabs glass" id="category-tabs" role="tablist" aria-label="Filter tricks by category">
+          <button class="pill-tab active" data-category="All" role="tab" aria-selected="true">All</button>
+          <button class="pill-tab" data-category="Productivity" role="tab" aria-selected="false">Productivity</button>
+          <button class="pill-tab" data-category="Hidden Gems" role="tab" aria-selected="false">Hidden Gems</button>
+          <button class="pill-tab" data-category="Power User" role="tab" aria-selected="false">Power User</button>
+          <button class="pill-tab" data-category="Customization" role="tab" aria-selected="false">Customization</button>
+          <button class="pill-tab" data-category="Saved" role="tab" aria-selected="false">Saved</button>
+        </div>
+
+        <label class="search-inline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="trick-search" placeholder="Filter tricks or shortcuts..." aria-label="Filter tricks" />
+        </label>
+      </div>
+
+      <div class="tricks-grid" id="tricks-grid"></div>
+    </section>
+
+    <!-- Interactive Snap Layouts Simulator -->
+    <section id="snap-lab" class="section" aria-label="Snap Layouts Simulator">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Snap Layouts Simulator</h2>
+          <p class="section-desc">Select an app chip, then click any glass zone to snap it into place. On Windows 11, press <span class="shortcut-chip">Win + Z</span> to summon this exact picker.</p>
+        </div>
+      </div>
+
+      <div class="snap-panel glass">
+        <div class="snap-sidebar">
+          <div>
+            <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:8px;">1. Pick a layout</div>
+            <div class="template-grid" id="template-grid"></div>
+          </div>
+
+          <div>
+            <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:8px;">2. Select an app window</div>
+            <div class="app-chip-list" id="app-chip-list"></div>
+          </div>
+
+          <button class="btn-secondary" id="snap-reset-btn" type="button" style="justify-content:center;margin-top:auto;">
+            Auto-Arrange All
+          </button>
+        </div>
+
+        <div class="snap-canvas" id="snap-canvas" aria-label="Snap layout workspace"></div>
+      </div>
+    </section>
+
+    <!-- Shortcut Lab -->
+    <section id="shortcuts" class="section" aria-label="Interactive Shortcut Lab">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Interactive Shortcut Lab</h2>
+          <p class="section-desc">Tap a preset below to illuminate the exact keys on the glass keyboard and learn what it unlocks in Windows 11.</p>
+        </div>
+      </div>
+
+      <div class="lab-panel glass">
+        <div class="shortcut-preset-row" id="shortcut-presets"></div>
+
+        <div class="lab-readout">
+          <div>
+            <h3 id="lab-title">Snap Layouts Picker</h3>
+            <p id="lab-desc">Opens the floating layout overlay for the active window so you can dock it in seconds.</p>
+          </div>
+          <span class="shortcut-chip" id="lab-combo">Win + Z</span>
+        </div>
+
+        <div class="keyboard-wrap">
+          <div class="keyboard" id="glass-keyboard" aria-label="Visual keyboard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cool Facts Section -->
+    <section id="facts" class="section" aria-label="Cool Windows 11 Facts">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Cool Windows 11 Facts</h2>
+          <p class="section-desc">Design craft, audio trivia, and little-known engineering choices tucked inside the operating system.</p>
+        </div>
+      </div>
+
+      <div class="facts-stage glass glass-interactive" id="fact-stage">
+        <div>
+          <div class="fact-badge-row">
+            <span class="category-tag" id="fact-tag">Design Craft</span>
+            <span class="fact-counter" id="fact-counter">01 / 08</span>
+          </div>
+          <h3 class="fact-title" id="fact-title"></h3>
+          <p class="fact-body" id="fact-body"></p>
+          <div class="fact-nav">
+            <button class="btn-secondary" type="button" id="fact-prev-btn">Previous</button>
+            <button class="btn-primary" type="button" id="fact-next-btn">Next Fact</button>
+            <button class="icon-btn" type="button" id="fact-random-btn" title="Random fact">Shuffle</button>
+          </div>
+        </div>
+        <div class="fact-dots" id="fact-dots" aria-label="Fact selector dots"></div>
+      </div>
+
+      <div class="facts-mini-grid" id="facts-mini-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Built with pure HTML, CSS &amp; JS — Liquid Glass edition.</span>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <button class="icon-btn" type="button" id="reset-bookmarks-btn">Reset Bookmarks</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Trick Detail Modal -->
+  <div class="modal-backdrop" id="trick-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass">
+      <div class="modal-top">
+        <div>
+          <span class="category-tag" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button class="icon-btn" id="modal-close-btn" type="button" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p style="color:var(--text-secondary);font-size:0.94rem;" id="modal-desc"></p>
+      <ol class="step-list" id="modal-steps"></ol>
+
+      <div class="copy-box">
+        <code id="modal-command"></code>
+        <button class="icon-btn" type="button" id="modal-copy-btn">Copy</button>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" type="button" id="modal-save-btn">Save Trick</button>
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" type="button" id="modal-prev-btn">Prev</button>
+          <button class="btn-primary" type="button" id="modal-next-btn" style="padding:9px 18px;">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="palette-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-card glass" style="padding:20px;">
+      <input type="search" class="palette-input" id="palette-input" placeholder="Search tricks, shortcuts, or cool facts..." />
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       DATA — CURATED WINDOWS 11 TRICKS, SHORTCUTS & COOL FACTS
+       ============================================================ */
+    const TRICKS = [
+      {
+        id: 'clipboard-history',
+        title: 'Cloud Clipboard History',
+        category: 'Productivity',
+        shortcut: 'Win + V',
+        copyText: 'Win + V',
+        summary: 'Store your last 25 copied snippets, images, and HTML blocks — pin favorites and paste without formatting.',
+        steps: [
+          'Press Win + V anywhere on your desktop and click "Turn on" the first time.',
+          'Copy multiple links, snippets, or screenshots as usual.',
+          'Open Win + V again to pick any item, pin it forever, or click "••• → Paste as plain text".'
+        ]
+      },
+      {
+        id: 'snap-layouts',
+        title: 'Instant Snap Layouts',
+        category: 'Productivity',
+        shortcut: 'Win + Z',
+        copyText: 'Win + Z',
+        summary: 'Dock up to 4 windows in harmonious grids without manually resizing a single border.',
+        steps: [
+          'Click any app window you want to organize.',
+          'Hover over its Maximize button or press Win + Z.',
+          'Pick a numbered grid zone — Windows 11 then prompts you to fill the remaining slots automatically.'
+        ]
+      },
+      {
+        id: 'live-captions',
+        title: 'On-Device Live Captions',
+        category: 'Hidden Gems',
+        shortcut: 'Win + Ctrl + L',
+        copyText: 'Win + Ctrl + L',
+        summary: 'Generate real-time subtitles for any video, podcast, or meeting directly on your machine.',
+        steps: [
+          'Press Win + Ctrl + L to launch the Live Captions bar.',
+          'Click "Yes, continue" to download the lightweight offline speech pack.',
+          'Drag the caption bar to the top, bottom, or floating over any window — even muted videos!'
+        ]
+      },
+      {
+        id: 'quick-link-menu',
+        title: 'Secret Power User Menu',
+        category: 'Power User',
+        shortcut: 'Win + X',
+        copyText: 'Win + X',
+        summary: 'Jump straight to Terminal, Disk Management, Device Manager, Task Manager, or fast shutdown.',
+        steps: [
+          'Press Win + X (or right-click the Start button).',
+          'Tap the underlined letter for instant zero-mouse access.',
+          'Pro move: Win + X → U → U shuts down your PC in under one second.'
+        ]
+      },
+      {
+        id: 'god-mode',
+        title: 'Hidden "God Mode" Control Hub',
+        category: 'Hidden Gems',
+        shortcut: 'Folder Trick',
+        copyText: 'GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}',
+        summary: 'Unlock a single searchable folder containing 200+ classic Windows settings and administrative tools.',
+        steps: [
+          'Right-click your Desktop and choose New → Folder.',
+          'Paste the exact folder name from the copy box below and hit Enter.',
+          'The icon transforms into a Control Panel emblem with every deep setting in one place.'
+        ]
+      },
+      {
+        id: 'snipping-ocr',
+        title: 'Snipping Tool Text Extraction',
+        category: 'Productivity',
+        shortcut: 'Win + Shift + S',
+        copyText: 'Win + Shift + S',
+        summary: 'Capture screenshots, record screen videos with audio, and copy text directly out of images using built-in OCR.',
+        steps: [
+          'Press Win + Shift + S to capture any region of your screen.',
+          'Click the preview notification to open it in Snipping Tool.',
+          'Select the "Text actions" button to copy any visible text or quickly redact emails and phone numbers.'
+        ]
+      },
+      {
+        id: 'title-bar-shake',
+        title: 'Title Bar Window Shake',
+        category: 'Customization',
+        shortcut: 'Drag + Shake',
+        copyText: 'Settings > System > Multitasking > Title bar window shake',
+        summary: 'Grab one messy window and gently shake it to minimize every other open window instantly.',
+        steps: [
+          'Open Settings → System → Multitasking.',
+          'Toggle "Title bar window shake" to On (it is optional in Windows 11).',
+          'Drag a window title bar back and forth to clear your desktop — shake again to bring them back.'
+        ]
+      },
+      {
+        id: 'winget-upgrade',
+        title: 'Update Every App in One Line',
+        category: 'Power User',
+        shortcut: 'Terminal CLI',
+        copyText: 'winget upgrade --all',
+        summary: 'Windows 11 ships with a native package manager that silently updates dozens of installed apps at once.',
+        steps: [
+          'Press Win + X and choose Terminal (Admin).',
+          'Type winget upgrade to preview every outdated application on your PC.',
+          'Run winget upgrade --all to batch-update them cleanly without hunting down installers.'
+        ]
+      },
+      {
+        id: 'voice-typing',
+        title: 'AI Voice Typing & Auto-Punctuation',
+        category: 'Productivity',
+        shortcut: 'Win + H',
+        copyText: 'Win + H',
+        summary: 'Dictate notes, messages, or emails into any text box with automatic commas, periods, and voice commands.',
+        steps: [
+          'Click inside any text input field (browser, Notepad, Word, chat).',
+          'Press Win + H to summon the compact glass mic bar.',
+          'Open the gear icon and toggle "Auto punctuation" on for hands-free drafting.'
+        ]
+      },
+      {
+        id: 'emoji-kaomoji',
+        title: 'Emoji, GIF & Symbol Studio',
+        category: 'Customization',
+        shortcut: 'Win + .',
+        copyText: 'Win + .',
+        summary: 'More than emojis: access ASCII kaomoji, math symbols, GIF search, and clipboard history in one popup.',
+        steps: [
+          'Press Win + . (period) or Win + ; (semicolon) inside any app.',
+          'Switch tabs for GIFs, Kaomoji like (╯°□°）╯, currency signs, and arrows.',
+          'Use the search bar right inside the picker without touching your mouse.'
+        ]
+      },
+      {
+        id: 'virtual-desktops',
+        title: 'Isolated Virtual Desktops',
+        category: 'Productivity',
+        shortcut: 'Win + Ctrl + D',
+        copyText: 'Win + Ctrl + Arrow Keys',
+        summary: 'Give Work, Gaming, and Personal apps separate clean workspaces — each with its own wallpaper.',
+        steps: [
+          'Press Win + Ctrl + D to spawn a fresh virtual desktop instantly.',
+          'Slide smoothly between workspaces using Win + Ctrl + Left or Right.',
+          'Open Task View (Win + Tab) to right-click any desktop and assign a unique background.'
+        ]
+      },
+      {
+        id: 'audio-quick-switch',
+        title: 'Fast Audio Output Switcher',
+        category: 'Hidden Gems',
+        shortcut: 'Win + Ctrl + V',
+        copyText: 'Win + Ctrl + V',
+        summary: 'Jump straight to your Sound Output selector and per-app volume mixer without digging into Settings.',
+        steps: [
+          'Press Win + Ctrl + V anytime you plug in headphones or speakers.',
+          'Use arrow keys and Enter to switch output devices cleanly.',
+          'Scroll down slightly to adjust individual app volumes independently.'
+        ]
+      },
+      {
+        id: 'quake-mode',
+        title: 'Terminal Quake Mode Drop-Down',
+        category: 'Power User',
+        shortcut: 'Win + `',
+        copyText: 'Windows Terminal → Quake Mode',
+        summary: 'Summon a sleek drop-down terminal from the top edge of your screen over any fullscreen app.',
+        steps: [
+          'Open Windows Terminal once so it runs in the background.',
+          'Press Win + ` (backtick) to drop the Quake-style console down from the top.',
+          'Press Win + ` again to tuck it away seamlessly.'
+        ]
+      },
+      {
+        id: 'explorer-tabs',
+        title: 'File Explorer Tabs & Middle-Click',
+        category: 'Productivity',
+        shortcut: 'Ctrl + T',
+        copyText: 'Middle-click any folder',
+        summary: 'Treat File Explorer like a modern browser — open folders in new tabs and drag files across tab headers.',
+        steps: [
+          'Open File Explorer (Win + E) and press Ctrl + T for a new tab.',
+          'Middle-click any folder in the sidebar or main view to open it in a background tab.',
+          'Drag a file and hover over another tab to drop it right inside.'
+        ]
+      },
+      {
+        id: 'focus-sessions',
+        title: 'Built-in Focus Timer & DND',
+        category: 'Customization',
+        shortcut: 'Clock App',
+        copyText: 'ms-clock:',
+        summary: 'Automatically silence toast notifications, pause taskbar badges, and play focus audio on a timer.',
+        steps: [
+          'Open the Clock app and switch to "Focus sessions".',
+          'Pick a session length (e.g. 45 min) — Windows automatically schedules short breaks.',
+          'Hit Start to turn on Do Not Disturb and hide distracting red badge dots.'
+        ]
+      },
+      {
+        id: 'restart-gpu',
+        title: 'Instant Graphics Driver Reset',
+        category: 'Power User',
+        shortcut: 'Win + Ctrl + Shift + B',
+        copyText: 'Win + Ctrl + Shift + B',
+        summary: 'Fix a frozen display or glitchy screen without losing your open apps or restarting the PC.',
+        steps: [
+          'If your screen freezes or looks corrupted, press Win + Ctrl + Shift + B.',
+          'You will hear a quick beep and your screen will blink black for one second.',
+          'Windows safely restarts only the graphics driver while keeping every window alive.'
+        ]
+      }
+    ];
+
+    const FACTS = [
+      {
+        tag: 'Design Craft',
+        title: 'The iconic Bloom wallpaper is a digital sculpture',
+        body: 'Created in partnership with Barcelona design studio Six N. Five, the Windows 11 Bloom wallpaper was crafted as a 3D organic fabric sculpture meant to feel calm, tactile, and alive — with separate light and dark lighting moods.'
+      },
+      {
+        tag: 'Audio Trivia',
+        title: 'Windows 11 sounds were tuned to be calmer',
+        body: 'Microsoft softened the frequencies and rounded the sound envelopes across the entire OS. Even better: the startup chime only plays gently when your device is booted in a welcoming context, and feels noticeably warmer than classic Windows tones.'
+      },
+      {
+        tag: 'Performance',
+        title: 'Mica material only samples your wallpaper once',
+        body: 'Unlike heavy real-time blur layers that constantly re-render behind windows, Windows 11’s Mica effect samples your desktop wallpaper to tint inactive and active title bars subtly — delivering rich depth with virtually zero GPU overhead.'
+      },
+      {
+        tag: 'Ergonomics',
+        title: 'Why the taskbar icons moved to the center',
+        body: 'With widescreen and ultrawide monitors becoming standard, the bottom-left corner grew physically farther from your focal point. Centering icons reduces eye travel and mouse distance while keeping the Start menu customizable back to the left.'
+      },
+      {
+        tag: 'Visual Science',
+        title: 'Rounded corners are scientifically easier to scan',
+        body: 'Microsoft redesigned window geometry with subtle rounded corners so your brain can distinguish overlapping app frames faster in peripheral vision, softening harsh right angles and creating a gentler visual hierarchy.'
+      },
+      {
+        tag: 'Evolution',
+        title: 'Notepad finally got tabs after 39+ years',
+        body: 'Introduced back in 1983, Notepad stayed virtually single-document for nearly four decades. Windows 11 modernized it with multi-tabs, dark mode, character counts, spellcheck, and automatic session restore even if you close without saving.'
+      },
+      {
+        tag: 'Snap Magic',
+        title: 'Windows remembers your monitor docking setups',
+        body: 'When you unplug a laptop from an external monitor, Windows 11 gracefully minimizes those windows instead of scattering them across your small screen. Plug the monitor back in and every window returns to its exact snapped position.'
+      },
+      {
+        tag: 'Gaming DNA',
+        title: 'DirectStorage & Auto HDR came straight from Xbox',
+        body: 'Windows 11 inherited DirectStorage so NVMe SSDs can stream textures straight to your GPU with minimal CPU bottleneck, plus Auto HDR which automatically upgrades over 1,000 classic SDR games into richer high dynamic range lighting.'
+      }
+    ];
+
+    const SNAP_TEMPLATES = [
+      { id: 'split', name: '50 / 50', cols: '1fr 1fr', rows: '1fr', zones: 2, preview: ['1 / 2', '2 / 3'] },
+      { id: 'focus', name: '70 / 30', cols: '2fr 1fr', rows: '1fr', zones: 2, preview: ['1 / 2', '2 / 3'] },
+      { id: 'triple', name: '1 + 2 Stack', cols: '1.25fr 1fr', rows: '1fr 1fr', zones: 3, spanFirstRow: true },
+      { id: 'quad', name: 'Quad Grid', cols: '1fr 1fr', rows: '1fr 1fr', zones: 4 }
+    ];
+
+    const SNAP_APPS = [
+      { id: 'edge', name: 'Browser', desc: 'Docs, research & tabs' },
+      { id: 'term', name: 'Terminal', desc: 'winget upgrade --all' },
+      { id: 'notes', name: 'Notepad', desc: 'Auto-saved drafts' },
+      { id: 'music', name: 'Spotify', desc: 'Focus playlist' }
+    ];
+
+    const SHORTCUT_PRESETS = [
+      { label: 'Win + Z', title: 'Snap Layouts Picker', desc: 'Opens the floating grid overlay so you can dock windows cleanly.', keys: ['Win', 'Z'] },
+      { label: 'Win + V', title: 'Clipboard History', desc: 'Recall your last 25 copied snippets, links, and screenshots.', keys: ['Win', 'V'] },
+      { label: 'Win + Shift + S', title: 'Snipping Tool', desc: 'Capture regions, record screen video, or extract text with OCR.', keys: ['Win', 'Shift', 'S'] },
+      { label: 'Win + Ctrl + L', title: 'Live Captions', desc: 'Turn on real-time offline captions for any audio on your PC.', keys: ['Win', 'Ctrl', 'L'] },
+      { label: 'Win + X', title: 'Quick Link Menu', desc: 'Instant access to Terminal, Task Manager, and Device Manager.', keys: ['Win', 'X'] },
+      { label: 'Win + H', title: 'Voice Typing', desc: 'Dictate into any text box with automatic punctuation.', keys: ['Win', 'H'] },
+      { label: 'Win + Tab', title: 'Task View', desc: 'Preview every open window and manage separate virtual desktops.', keys: ['Win', 'Tab'] },
+      { label: 'Win + Ctrl + D', title: 'New Virtual Desktop', desc: 'Create a fresh uncluttered workspace instantly.', keys: ['Win', 'Ctrl', 'D'] },
+      { label: 'Win + E', title: 'File Explorer', desc: 'Launch tabbed File Explorer straight from anywhere.', keys: ['Win', 'E'] },
+      { label: 'Win + .', title: 'Emoji & Symbols', desc: 'Insert emojis, kaomoji, GIFs, and special characters.', keys: ['Win', '.'] }
+    ];
+
+    const KB_ROWS = [
+      [{ id: 'Esc', w: '' }, { id: '1' }, { id: '2' }, { id: '3' }, { id: '4' }, { id: '5' }, { id: '6' }, { id: '7' }, { id: '8' }, { id: '9' }, { id: '0' }, { id: 'Back', w: 'w-15' }],
+      [{ id: 'Tab', w: 'w-15' }, { id: 'Q' }, { id: 'W' }, { id: 'E' }, { id: 'R' }, { id: 'T' }, { id: 'Y' }, { id: 'U' }, { id: 'I' }, { id: 'O' }, { id: 'P' }, { id: '\\' }],
+      [{ id: 'Caps', w: 'w-18' }, { id: 'A' }, { id: 'S' }, { id: 'D' }, { id: 'F' }, { id: 'G' }, { id: 'H' }, { id: 'J' }, { id: 'K' }, { id: 'L' }, { id: ';' }, { id: 'Enter', w: 'w-18' }],
+      [{ id: 'Shift', w: 'w-22' }, { id: 'Z' }, { id: 'X' }, { id: 'C' }, { id: 'V' }, { id: 'B' }, { id: 'N' }, { id: 'M' }, { id: ',' }, { id: '.' }, { id: 'Shift', w: 'w-22', alias: 'ShiftR' }],
+      [{ id: 'Ctrl', w: 'w-15' }, { id: 'Win', w: 'w-15' }, { id: 'Alt', w: 'w-15' }, { id: 'Space', w: 'w-space' }, { id: 'Alt', w: 'w-15', alias: 'AltR' }, { id: 'Ctrl', w: 'w-15', alias: 'CtrlR' }]
+    ];
+
+    /* ============================================================
+       STATE & HELPERS
+       ============================================================ */
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let activeTrickId = null;
+    let currentFactIdx = 0;
+    let savedIds = new Set();
+
+    let activeTemplateId = 'triple';
+    let selectedAppId = 'edge';
+    let zoneAssignments = { 0: 'edge', 1: 'term', 2: 'notes' };
+
+    try {
+      const raw = localStorage.getItem('win11glass_saved');
+      if (raw) savedIds = new Set(JSON.parse(raw));
+    } catch (_) {}
+
+    function persistSaved() {
+      try {
+        localStorage.setItem('win11glass_saved', JSON.stringify([...savedIds]));
+      } catch (_) {}
+      document.getElementById('metric-saved').textContent = savedIds.size;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    /* Interactive Liquid Glass Spotlight + Gentle 3D Tilt */
+    function bindGlassEffects(root = document) {
+      root.querySelectorAll('.glass-interactive').forEach(card => {
+        if (card.dataset.bound === '1') return;
+        card.dataset.bound = '1';
+
+        card.addEventListener('pointermove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          if (card.classList.contains('trick-card')) {
+            const rx = ((y / rect.height) - 0.5) * -5;
+            const ry = ((x / rect.width) - 0.5) * 5;
+            card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+          }
+        });
+
+        card.addEventListener('pointerleave', () => {
+          if (card.classList.contains('trick-card')) {
+            card.style.transform = '';
+          }
+        });
+      });
+    }
+
+    /* ============================================================
+       CLOCK, THEME & GLASS OPTICS CONTROLS
+       ============================================================ */
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('mini-clock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+      html.dataset.theme = next;
+      const icon = document.getElementById('theme-icon');
+      icon.innerHTML = next === 'dark'
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>';
+      showToast(next === 'dark' ? 'Dark Bloom theme enabled' : 'Light Pearl theme enabled');
+    }
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+    document.getElementById('dock-theme-btn').addEventListener('click', toggleTheme);
+
+    const glassPopover = document.getElementById('glass-popover');
+    document.getElementById('glass-settings-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      glassPopover.classList.toggle('open');
+    });
+
+    document.addEventListener('click', e => {
+      if (!glassPopover.contains(e.target) && !e.target.closest('#glass-settings-btn')) {
+        glassPopover.classList.remove('open');
+      }
+    });
+
+    document.getElementById('blur-slider').addEventListener('input', e => {
+      const v = e.target.value;
+      document.documentElement.style.setProperty('--blur-amount', `${v}px`);
+      document.getElementById('blur-val').textContent = `${v}px`;
+    });
+
+    document.getElementById('opacity-slider').addEventListener('input', e => {
+      const v = e.target.value;
+      document.documentElement.style.setProperty('--glass-opacity', (v / 100).toFixed(2));
+      document.documentElement.style.setProperty('--glass-opacity-hover', ((Number(v) + 5) / 100).toFixed(2));
+      document.getElementById('opacity-val').textContent = `${v}%`;
+    });
+
+    document.getElementById('sat-slider').addEventListener('input', e => {
+      const v = e.target.value;
+      document.documentElement.style.setProperty('--blur-saturate', `${v}%`);
+      document.getElementById('sat-val').textContent = `${v}%`;
+    });
+
+    /* ============================================================
+       RENDER TRICKS EXPLORER
+       ============================================================ */
+    function getFilteredTricks() {
+      const q = searchQuery.trim().toLowerCase();
+      return TRICKS.filter(t => {
+        const matchCat =
+          activeCategory === 'All' ||
+          (activeCategory === 'Saved' ? savedIds.has(t.id) : t.category === activeCategory);
+        const matchQ = !q ||
+          t.title.toLowerCase().includes(q) ||
+          t.summary.toLowerCase().includes(q) ||
+          t.shortcut.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+    }
+
+    function renderTricks() {
+      const grid = document.getElementById('tricks-grid');
+      const items = getFilteredTricks();
+      document.getElementById('metric-tricks').textContent = TRICKS.length;
+      document.getElementById('metric-saved').textContent = savedIds.size;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state glass">No tricks match "${escapeHtml(searchQuery || activeCategory)}". Try switching tabs or clearing your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(t => {
+        const isSaved = savedIds.has(t.id);
+        return `
+          <article class="trick-card glass glass-interactive" data-trick-id="${t.id}" tabindex="0" role="button" aria-label="Open trick: ${escapeHtml(t.title)}">
+            <div>
+              <div class="trick-meta">
+                <span class="category-tag">${escapeHtml(t.category)}</span>
+                <button class="save-btn ${isSaved ? 'saved' : ''}" type="button" data-save-id="${t.id}" aria-label="${isSaved ? 'Remove bookmark' : 'Save bookmark'}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <h3 class="trick-title" style="margin-top:12px;">${escapeHtml(t.title)}</h3>
+              <p class="trick-summary">${escapeHtml(t.summary)}</p>
+            </div>
+            <div class="trick-footer">
+              <span class="shortcut-chip">${escapeHtml(t.shortcut)}</span>
+              <span class="open-hint">View steps →</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.trick-card').forEach(card => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('.save-btn')) return;
+          openTrickModal(card.dataset.trickId);
+        });
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTrickModal(card.dataset.trickId);
+          }
+        });
+      });
+
+      grid.querySelectorAll('.save-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleSave(btn.dataset.saveId);
+        });
+      });
+
+      bindGlassEffects(grid);
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast('Removed from saved bookmarks');
+      } else {
+        savedIds.add(id);
+        showToast('Saved to your bookmarks');
+      }
+      persistSaved();
+      renderTricks();
+      if (activeTrickId === id) {
+        document.getElementById('modal-save-btn').textContent = savedIds.has(id) ? 'Saved ✓' : 'Save Trick';
+      }
+    }
+
+    document.getElementById('category-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.pill-tab');
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      document.querySelectorAll('.pill-tab').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      renderTricks();
+    });
+
+    document.getElementById('trick-search').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderTricks();
+    });
+
+    document.getElementById('reset-bookmarks-btn').addEventListener('click', () => {
+      savedIds.clear();
+      persistSaved();
+      renderTricks();
+      showToast('Bookmarks cleared');
+    });
+
+    /* ============================================================
+       TRICK DETAIL MODAL
+       ============================================================ */
+    const trickModal = document.getElementById('trick-modal');
+
+    function openTrickModal(id) {
+      const trick = TRICKS.find(t => t.id === id);
+      if (!trick) return;
+      activeTrickId = id;
+      document.getElementById('modal-category').textContent = trick.category;
+      document.getElementById('modal-title').textContent = trick.title;
+      document.getElementById('modal-desc').textContent = trick.summary;
+      document.getElementById('modal-command').textContent = trick.copyText;
+      document.getElementById('modal-steps').innerHTML = trick.steps.map((s, idx) => `
+        <li><span class="step-num">${idx + 1}</span><span>${escapeHtml(s)}</span></li>
+      `).join('');
+      document.getElementById('modal-save-btn').textContent = savedIds.has(id) ? 'Saved ✓' : 'Save Trick';
+      trickModal.classList.add('open');
+    }
+
+    function closeTrickModal() {
+      trickModal.classList.remove('open');
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeTrickModal);
+    trickModal.addEventListener('click', e => { if (e.target === trickModal) closeTrickModal(); });
+
+    document.getElementById('modal-save-btn').addEventListener('click', () => {
+      if (activeTrickId) toggleSave(activeTrickId);
+    });
+
+    document.getElementById('modal-copy-btn').addEventListener('click', async () => {
+      const text = document.getElementById('modal-command').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Copied: ${text}`);
+      } catch (_) {
+        showToast(`Ready to copy: ${text}`);
+      }
+    });
+
+    document.getElementById('modal-prev-btn').addEventListener('click', () => {
+      const idx = TRICKS.findIndex(t => t.id === activeTrickId);
+      const next = TRICKS[(idx - 1 + TRICKS.length) % TRICKS.length];
+      openTrickModal(next.id);
+    });
+
+    document.getElementById('modal-next-btn').addEventListener('click', () => {
+      const idx = TRICKS.findIndex(t => t.id === activeTrickId);
+      const next = TRICKS[(idx + 1) % TRICKS.length];
+      openTrickModal(next.id);
+    });
+
+    /* Hero mini-windows & dock actions */
+    document.querySelectorAll('[data-open-trick]').forEach(el => {
+      el.addEventListener('click', () => openTrickModal(el.dataset.openTrick));
+    });
+    document.querySelectorAll('[data-scroll-target]').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelector(el.dataset.scrollTarget)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    /* ============================================================
+       SNAP LAYOUTS SIMULATOR
+       ============================================================ */
+    function renderSnapTemplates() {
+      const grid = document.getElementById('template-grid');
+      grid.innerHTML = SNAP_TEMPLATES.map(tpl => {
+        let cells = '';
+        if (tpl.id === 'triple') {
+          cells = `<span style="grid-row:1 / 3;"></span><span></span><span></span>`;
+        } else {
+          cells = Array.from({ length: tpl.zones }).map(() => '<span></span>').join('');
+        }
+        return `
+          <button class="template-btn ${tpl.id === activeTemplateId ? 'active' : ''}" type="button" data-tpl-id="${tpl.id}">
+            <div class="template-preview" style="grid-template-columns:${tpl.cols};grid-template-rows:${tpl.rows};">${cells}</div>
+            <span>${tpl.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.template-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTemplateId = btn.dataset.tplId;
+          renderSnapTemplates();
+          renderSnapCanvas();
+        });
+      });
+    }
+
+    function renderAppChips() {
+      const list = document.getElementById('app-chip-list');
+      list.innerHTML = SNAP_APPS.map(app => `
+        <button class="app-chip ${app.id === selectedAppId ? 'selected' : ''}" type="button" data-app-id="${app.id}">${app.name}</button>
+      `).join('');
+
+      list.querySelectorAll('.app-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedAppId = btn.dataset.appId;
+          renderAppChips();
+        });
+      });
+    }
+
+    function renderSnapCanvas() {
+      const tpl = SNAP_TEMPLATES.find(t => t.id === activeTemplateId);
+      const canvas = document.getElementById('snap-canvas');
+      canvas.style.gridTemplateColumns = tpl.cols;
+      canvas.style.gridTemplateRows = tpl.rows;
+
+      canvas.innerHTML = Array.from({ length: tpl.zones }).map((_, i) => {
+        const appId = zoneAssignments[i];
+        const app = SNAP_APPS.find(a => a.id === appId);
+        const spanStyle = (tpl.spanFirstRow && i === 0) ? 'grid-row: 1 / 3;' : '';
+        return `
+          <div class="snap-zone ${app ? 'filled' : ''}" data-zone-idx="${i}" style="${spanStyle}" role="button" tabindex="0">
+            <div class="zone-header">
+              <span>Zone ${i + 1}</span>
+              <span>${app ? 'Click to swap' : 'Click to snap'}</span>
+            </div>
+            <div>
+              <div class="zone-app-name">${app ? app.name : 'Empty glass zone'}</div>
+              <div class="zone-app-desc">${app ? app.desc : `Place ${SNAP_APPS.find(a => a.id === selectedAppId).name} here`}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      canvas.querySelectorAll('.snap-zone').forEach(zone => {
+        const snapHandler = () => {
+          const idx = Number(zone.dataset.zoneIdx);
+          zoneAssignments[idx] = selectedAppId;
+          renderSnapCanvas();
+          showToast(`Snapped ${SNAP_APPS.find(a => a.id === selectedAppId).name} to Zone ${idx + 1}`);
+        };
+        zone.addEventListener('click', snapHandler);
+        zone.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); snapHandler(); }
+        });
+      });
+    }
+
+    document.getElementById('snap-reset-btn').addEventListener('click', () => {
+      zoneAssignments = { 0: 'edge', 1: 'term', 2: 'notes', 3: 'music' };
+      renderSnapCanvas();
+      showToast('Auto-arranged all windows');
+    });
+
+    /* ============================================================
+       SHORTCUT LAB (GLASS KEYBOARD)
+       ============================================================ */
+    let activeShortcutIdx = 0;
+
+    function renderKeyboard() {
+      const kb = document.getElementById('glass-keyboard');
+      kb.innerHTML = KB_ROWS.map(row => `
+        <div class="kb-row">
+          ${row.map(k => `<div class="key ${k.w || ''}" data-key="${k.id}">${k.id}</div>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderShortcutPresets() {
+      const wrap = document.getElementById('shortcut-presets');
+      wrap.innerHTML = SHORTCUT_PRESETS.map((p, idx) => `
+        <button class="preset-btn ${idx === activeShortcutIdx ? 'active' : ''}" type="button" data-idx="${idx}">${p.label}</button>
+      `).join('');
+
+      wrap.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectShortcut(Number(btn.dataset.idx)));
+      });
+    }
+
+    function selectShortcut(idx) {
+      activeShortcutIdx = idx;
+      const p = SHORTCUT_PRESETS[idx];
+      document.getElementById('lab-title').textContent = p.title;
+      document.getElementById('lab-desc').textContent = p.desc;
+      document.getElementById('lab-combo').textContent = p.label;
+
+      document.querySelectorAll('.preset-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.querySelectorAll('.key').forEach(el => {
+        el.classList.toggle('lit', p.keys.includes(el.dataset.key));
+      });
+    }
+
+    /* ============================================================
+       COOL FACTS DECK
+       ============================================================ */
+    function renderFact() {
+      const fact = FACTS[currentFactIdx];
+      document.getElementById('fact-tag').textContent = fact.tag;
+      document.getElementById('fact-counter').textContent = `${String(currentFactIdx + 1).padStart(2, '0')} / ${String(FACTS.length).padStart(2, '0')}`;
+      document.getElementById('fact-title').textContent = fact.title;
+      document.getElementById('fact-body').textContent = fact.body;
+
+      document.getElementById('fact-dots').innerHTML = FACTS.map((_, i) => `
+        <button class="fact-dot ${i === currentFactIdx ? 'active' : ''}" type="button" aria-label="View fact ${i + 1}" data-fact-idx="${i}"></button>
+      `).join('');
+
+      document.querySelectorAll('.fact-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          currentFactIdx = Number(dot.dataset.factIdx);
+          renderFact();
+        });
+      });
+
+      const miniGrid = document.getElementById('facts-mini-grid');
+      miniGrid.innerHTML = FACTS.map((f, i) => `
+        <button class="fact-mini glass ${i === currentFactIdx ? 'active' : ''}" type="button" data-fact-idx="${i}">
+          <div class="fact-mini-kicker">${escapeHtml(f.tag)}</div>
+          <div class="fact-mini-title">${escapeHtml(f.title)}</div>
+        </button>
+      `).join('');
+
+      miniGrid.querySelectorAll('.fact-mini').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFactIdx = Number(btn.dataset.factIdx);
+          renderFact();
+        });
+      });
+    }
+
+    document.getElementById('fact-prev-btn').addEventListener('click', () => {
+      currentFactIdx = (currentFactIdx - 1 + FACTS.length) % FACTS.length;
+      renderFact();
+    });
+    document.getElementById('fact-next-btn').addEventListener('click', () => {
+      currentFactIdx = (currentFactIdx + 1) % FACTS.length;
+      renderFact();
+    });
+    document.getElementById('fact-random-btn').addEventListener('click', () => {
+      let next = currentFactIdx;
+      while (next === currentFactIdx && FACTS.length > 1) {
+        next = Math.floor(Math.random() * FACTS.length);
+      }
+      currentFactIdx = next;
+      renderFact();
+    });
+    document.getElementById('dock-fact-btn').addEventListener('click', () => {
+      currentFactIdx = (currentFactIdx + 1) % FACTS.length;
+      renderFact();
+      document.getElementById('facts').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       COMMAND PALETTE (CTRL+K)
+       ============================================================ */
+    const paletteModal = document.getElementById('palette-modal');
+    const paletteInput = document.getElementById('palette-input');
+    const paletteList = document.getElementById('palette-list');
+
+    function openPalette() {
+      paletteModal.classList.add('open');
+      paletteInput.value = '';
+      renderPalette('');
+      setTimeout(() => paletteInput.focus(), 40);
+    }
+
+    function closePalette() {
+      paletteModal.classList.remove('open');
+    }
+
+    function renderPalette(q) {
+      const term = q.trim().toLowerCase();
+      const trickItems = TRICKS.filter(t => !term || t.title.toLowerCase().includes(term) || t.shortcut.toLowerCase().includes(term))
+        .map(t => ({ kind: 'Trick', title: t.title, hint: t.shortcut, action: () => openTrickModal(t.id) }));
+      const factItems = FACTS.filter(f => !term || f.title.toLowerCase().includes(term) || f.tag.toLowerCase().includes(term))
+        .map((f, i) => ({ kind: 'Fact', title: f.title, hint: f.tag, action: () => { currentFactIdx = FACTS.indexOf(f); renderFact(); document.getElementById('facts').scrollIntoView({ behavior: 'smooth' }); } }));
+
+      const combined = [...trickItems, ...factItems].slice(0, 12);
+      if (!combined.length) {
+        paletteList.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.88rem;">No matching tricks or facts.</div>`;
+        return;
+      }
+
+      paletteList.innerHTML = combined.map((item, idx) => `
+        <button class="palette-item" type="button" data-p-idx="${idx}">
+          <span><strong style="font-weight:600;">${escapeHtml(item.title)}</strong> <span style="color:var(--text-muted);font-size:0.78rem;margin-left:6px;">${item.kind}</span></span>
+          <span class="shortcut-chip">${escapeHtml(item.hint)}</span>
+        </button>
+      `).join('');
+
+      paletteList.querySelectorAll('.palette-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closePalette();
+          combined[Number(btn.dataset.pIdx)].action();
+        });
+      });
+    }
+
+    document.getElementById('cmd-open-btn').addEventListener('click', openPalette);
+    document.getElementById('dock-search-btn').addEventListener('click', openPalette);
+    paletteInput.addEventListener('input', e => renderPalette(e.target.value));
+    paletteModal.addEventListener('click', e => { if (e.target === paletteModal) closePalette(); });
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        paletteModal.classList.contains('open') ? closePalette() : openPalette();
+      } else if (e.key === 'Escape') {
+        closeTrickModal();
+        closePalette();
+        glassPopover.classList.remove('open');
+      }
+    });
+
+    /* ============================================================
+       INITIALIZE
+       ============================================================ */
+    renderTricks();
+    renderSnapTemplates();
+    renderAppChips();
+    renderSnapCanvas();
+    renderKeyboard();
+    renderShortcutPresets();
+    selectShortcut(0);
+    renderFact();
+    bindGlassEffects(document);
+  </script>
+</body>
+</html>
