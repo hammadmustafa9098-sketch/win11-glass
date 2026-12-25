@@ -64,6 +64,7 @@
     { id: 'numbase', cat: 'Dev & Code', name: 'Number Base Converter', desc: 'Sync Binary, Octal, Decimal, and Hexadecimal live.', tag: 'Hex' },
     { id: 'jwt', cat: 'Dev & Code', name: 'JWT Decoder', desc: 'Inspect JWT header and payload claims offline.', tag: 'JWT' },
     { id: 'regex', cat: 'Dev & Code', name: 'Regex Tester', desc: 'Test regular expressions live and list all matches.', tag: 'Regex' },
+    { id: 'ai_api', cat: 'Dev & Code', name: 'Local AI API Playground', desc: 'Test /v1/chat/completions, /v1/responses, /v1/messages & /v1/embeddings against 127.0.0.1:31415.', tag: 'AI' },
     { id: 'uuid', cat: 'Dev & Code', name: 'UUID v4 Generator', desc: 'Generate batches of cryptographically random UUIDs.', tag: 'UUID' },
 
     // 6. Color & Design (8)
@@ -1436,6 +1437,140 @@
         });
       };
       b.querySelectorAll('input,textarea').forEach(i => i.oninput = go); go();
+    },
+
+    ai_api(b) {
+      const store = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (_) { return d; } };
+      const save = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+      const initBase = store("win11glass_ai_base", "http://127.0.0.1:31415/v1");
+      const initKey = store("win11glass_ai_key", "");
+      const initModel = store("win11glass_ai_model", "auto");
+
+      b.innerHTML = `
+        <div class="tool-grid-2">
+          <div class="tool-field"><label>Base URL</label><input class="tool-input" id="ai-base" value="${esc(initBase)}" style="font-family:var(--font-mono);font-size:0.8rem;"></div>
+          <div class="tool-field"><label>Model</label><input class="tool-input" id="ai-model" value="${esc(initModel)}" placeholder="auto" style="font-family:var(--font-mono);font-size:0.8rem;"></div>
+        </div>
+        <div class="tool-field">
+          <label>API Key <span style="font-weight:400;color:var(--text-muted);">(stored only in your browser localStorage — never uploaded)</span></label>
+          <div style="display:flex;gap:8px;">
+            <input class="tool-input" id="ai-key" type="password" value="${esc(initKey)}" placeholder="Paste your freellmapi-... key here" style="font-family:var(--font-mono);font-size:0.82rem;">
+            <button class="tool-btn" id="ai-eye" type="button" style="white-space:nowrap;">Show</button>
+          </div>
+        </div>
+        <div class="tool-field">
+          <label>Endpoint</label>
+          <select class="tool-select" id="ai-ep" style="font-family:var(--font-mono);font-size:0.82rem;">
+            <option value="/chat/completions">POST /v1/chat/completions  (Chat)</option>
+            <option value="/responses">POST /v1/responses  (Responses)</option>
+            <option value="/messages">POST /v1/messages  (Anthropic / Claude)</option>
+            <option value="/embeddings">POST /v1/embeddings  (Embeddings)</option>
+          </select>
+        </div>
+        <div class="tool-field">
+          <label>Prompt / Input</label>
+          <textarea class="tool-area" id="ai-prompt" rows="3" placeholder="Ask something or enter text to embed...">Give me 3 cool hidden tricks in Windows 11.</textarea>
+        </div>
+        <div class="tool-btn-row" style="margin-bottom:10px;">
+          <button class="tool-btn primary" id="ai-send" type="button">Send Request</button>
+          <button class="tool-btn" id="ai-curl" type="button">Copy cURL</button>
+          <button class="tool-btn" id="ai-clear" type="button">Clear Key</button>
+        </div>
+        <div class="tool-result-box" id="ai-out" style="font-family:var(--font-mono);font-size:0.78rem;white-space:pre-wrap;max-height:200px;overflow-y:auto;display:block;">Ready. Note: because this connects to 127.0.0.1:31415 on your own PC, open the site locally (or via Win11Glass.exe) if your browser blocks localhost from HTTPS.</div>
+      `;
+
+      const elBase = b.querySelector("#ai-base");
+      const elModel = b.querySelector("#ai-model");
+      const elKey = b.querySelector("#ai-key");
+      const elEp = b.querySelector("#ai-ep");
+      const elPrompt = b.querySelector("#ai-prompt");
+      const elOut = b.querySelector("#ai-out");
+
+      const syncCfg = () => {
+        save("win11glass_ai_base", elBase.value.trim());
+        save("win11glass_ai_model", elModel.value.trim() || "auto");
+        save("win11glass_ai_key", elKey.value.trim());
+      };
+      elBase.oninput = elModel.oninput = elKey.oninput = syncCfg;
+
+      b.querySelector("#ai-eye").onclick = () => {
+        const show = elKey.type === "password";
+        elKey.type = show ? "text" : "password";
+        b.querySelector("#ai-eye").textContent = show ? "Hide" : "Show";
+      };
+      b.querySelector("#ai-clear").onclick = () => {
+        elKey.value = "";
+        syncCfg();
+        elOut.textContent = "Saved API key cleared from localStorage.";
+      };
+
+      const buildReq = () => {
+        const base = elBase.value.trim().replace(/\/+$/, "");
+        const ep = elEp.value;
+        const url = base + ep;
+        const model = elModel.value.trim() || "auto";
+        const prompt = elPrompt.value.trim();
+        const key = elKey.value.trim();
+        const headers = { "Content-Type": "application/json" };
+        let payload;
+
+        if (ep === "/chat/completions") {
+          if (key) headers["Authorization"] = "Bearer " + key;
+          payload = { model, messages: [{ role: "user", content: prompt }] };
+        } else if (ep === "/responses") {
+          if (key) headers["Authorization"] = "Bearer " + key;
+          payload = { model, input: prompt };
+        } else if (ep === "/messages") {
+          if (key) headers["x-api-key"] = key;
+          headers["anthropic-version"] = "2023-06-01";
+          payload = { model, max_tokens: 512, messages: [{ role: "user", content: prompt }] };
+        } else {
+          if (key) headers["Authorization"] = "Bearer " + key;
+          payload = { model, input: prompt };
+        }
+        return { url, headers, payload, ep };
+      };
+
+      b.querySelector("#ai-curl").onclick = () => {
+        const { url, payload, ep } = buildReq();
+        const authFlag = ep === "/messages"
+          ? `-H "x-api-key: YOUR_API_KEY" -H "anthropic-version: 2023-06-01"`
+          : `-H "Authorization: Bearer YOUR_API_KEY"`;
+        const cmd = `curl -X POST "${url}" -H "Content-Type: application/json" ${authFlag} -d \x27${JSON.stringify(payload)}\x27`;
+        copyText(cmd);
+      };
+
+      b.querySelector("#ai-send").onclick = async () => {
+        syncCfg();
+        const { url, headers, payload } = buildReq();
+        elOut.textContent = "Sending to " + url + " ...";
+        try {
+          const resp = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
+          const text = await resp.text();
+          let parsed;
+          try { parsed = JSON.parse(text); } catch (_) { parsed = null; }
+          if (!resp.ok) {
+            elOut.textContent = `HTTP ${resp.status}\n` + (parsed ? JSON.stringify(parsed, null, 2) : text);
+            return;
+          }
+          if (parsed) {
+            const reply =
+              parsed.choices?.[0]?.message?.content ||
+              parsed.output_text ||
+              parsed.content?.[0]?.text ||
+              null;
+            if (reply) {
+              elOut.textContent = reply + "\n\n--- Raw JSON ---\n" + JSON.stringify(parsed, null, 2).slice(0, 1200);
+            } else {
+              elOut.textContent = JSON.stringify(parsed, null, 2).slice(0, 2400);
+            }
+          } else {
+            elOut.textContent = text;
+          }
+        } catch (err) {
+          elOut.textContent = `Could not reach ${url}\n${err.message}\n\nTips:\n• Make sure your local server is running on 127.0.0.1:31415\n• Enable CORS if calling from a browser\n• Use Win11Glass.exe or localhost if HTTPS blocks HTTP loopback`;
+        }
+      };
     }
   };
 
